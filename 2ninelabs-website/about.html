@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About Us | 2-Nine Labs</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="2-Nine Labs is a boutique advisory firm specializing in AI-driven modernization, operational transformation, and institutional resilience. Based in Dallas, Texas.">
 <link rel="canonical" href="https://www.2ninelabs.com/about">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,13 +184,23 @@
     .expertise-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; gap: 36px; }
   }
+
+  /* ── LOGO ── */
+  .nav-logo { flex-shrink: 0; line-height: 0; }
+  .nav-logo img { display: block; width: 184px; height: auto; }
+  .footer-brand-name { line-height: 0; margin-bottom: 20px; }
+  .footer-brand-name img { display: block; width: 220px; height: auto; }
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+  }
 </style>
 </head>
 <body>
 
 <nav id="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">2-Nine Labs<span>LLC</span></a>
+    <a href="index.html" class="nav-logo" aria-label="2-Nine Labs home"><img src="logo-reverse.svg" alt="2-Nine Labs" width="184" height="51"></a>
     <ul class="nav-links">
       <li><a href="index.html#who-we-serve">Who We Serve</a></li>
       <li><a href="churches.html">Churches</a></li>
@@ -428,7 +441,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand-name">2-Nine Labs, LLC</div>
+        <div class="footer-brand-name"><img src="logo-reverse.svg" alt="2-Nine Labs, LLC" width="220" height="61"></div>
         <p class="footer-tagline">Prepare for the Future Without Losing What Matters</p>
         <div class="footer-contact">
           <a href="mailto:info@2ninelabs.com">info@2ninelabs.com</a>

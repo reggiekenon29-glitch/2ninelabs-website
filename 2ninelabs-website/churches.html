@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Church Modernization Advisory | 2-Nine Labs</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="2-Nine Labs partners with historic churches and faith communities on oral history preservation, capital improvement grant readiness, and operational modernization.">
 <link rel="canonical" href="https://www.2ninelabs.com/churches">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,6 +313,16 @@
     .intro-divider { display: none; }
     .intro-band-inner { justify-content: center; gap: 40px; }
   }
+
+  /* ── LOGO ── */
+  .nav-logo { flex-shrink: 0; line-height: 0; }
+  .nav-logo img { display: block; width: 184px; height: auto; }
+  .footer-brand-name { line-height: 0; margin-bottom: 20px; }
+  .footer-brand-name img { display: block; width: 220px; height: auto; }
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+  }
 </style>
 </head>
 <body>
@@ -317,7 +330,7 @@
 <!-- NAV -->
 <nav id="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">2-Nine Labs<span>LLC</span></a>
+    <a href="index.html" class="nav-logo" aria-label="2-Nine Labs home"><img src="logo-reverse.svg" alt="2-Nine Labs" width="184" height="51"></a>
     <ul class="nav-links">
       <li><a href="index.html#who-we-serve">Who We Serve</a></li>
       <li><a href="churches.html" class="active">Churches</a></li>
@@ -562,7 +575,8 @@
       <div class="lead-form-card">
         <div id="form-container">
           <div class="lead-form-title">Get the Free Guide</div>
-          <p class="lead-form-sub">Enter your information below and we'll send the guide directly to your inbox.</p>
+          <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
+          <p class="lead-form-sub">Enter your information below and we'll email you the guide within 24 hours.</p>
           <div class="form-grid">
             <div class="form-group">
               <label class="form-label" for="first-name">First Name</label>
@@ -593,7 +607,7 @@
               <option>Other</option>
             </select>
           </div>
-          <button class="btn btn-navy form-submit" id="submit-btn" onclick="handleSubmit()">
+          <button class="btn btn-navy form-submit" id="submit-btn" onclick="handleSubmit(this)">
             Send Me the Free Guide
           </button>
           <p class="form-note">We respect your privacy. No spam, ever. Unsubscribe anytime.</p>
@@ -602,8 +616,8 @@
           <div class="form-success-icon">
             <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
           </div>
-          <h3>Guide on Its Way</h3>
-          <p>Thank you. Your Church Modernization Readiness Guide will arrive in your inbox shortly. We'll also follow up personally within 24 hours.</p>
+          <h3>Request Received</h3>
+          <p>Thank you. Your Church Modernization Readiness Guide will arrive by email within 24 hours, with a personal note from us.</p>
           <a href="https://calendly.com/reggiekenon29/" class="btn btn-navy" style="margin: 0 auto;">Schedule a Strategy Session</a>
         </div>
       </div>
@@ -655,7 +669,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand-name">2-Nine Labs, LLC</div>
+        <div class="footer-brand-name"><img src="logo-reverse.svg" alt="2-Nine Labs, LLC" width="220" height="61"></div>
         <p class="footer-tagline">Prepare for the Future Without Losing What Matters</p>
         <div class="footer-contact">
           <a href="mailto:info@2ninelabs.com">info@2ninelabs.com</a>
@@ -693,6 +707,7 @@
   </div>
 </footer>
 
+<script src="forms.js"></script>
 <script>
   const nav = document.getElementById('main-nav');
   const hamburger = document.getElementById('hamburger');
@@ -720,24 +735,27 @@
     });
   });
 
-  function handleSubmit() {
-    const email = document.getElementById('email').value.trim();
-    if (!email || !email.includes('@')) {
-      document.getElementById('email').focus();
-      document.getElementById('email').style.borderColor = '#c0392b';
+  function handleSubmit(button) {
+    const val = id => document.getElementById(id).value.trim();
+    const emailEl = document.getElementById('email');
+    if (!emailEl.value.trim() || !emailEl.checkValidity()) {
+      emailEl.focus();
+      emailEl.style.borderColor = '#c0392b';
       return;
     }
-    console.log('Lead capture:', {
-      firstName: document.getElementById('first-name').value,
-      lastName: document.getElementById('last-name').value,
-      churchName: document.getElementById('church-name').value,
-      email: email,
-      role: document.getElementById('role').value,
-      source: 'churches-page-guide',
-      timestamp: new Date().toISOString()
+    emailEl.style.borderColor = '';
+    submitLead(button, {
+      _subject: 'Church guide request: ' + (val('church-name') || val('email')),
+      _honey: val('website'),
+      Name: (val('first-name') + ' ' + val('last-name')).trim() || 'Not given',
+      email: val('email'),
+      Church: val('church-name') || 'Not given',
+      Role: val('role') || 'Not given',
+      Request: 'Send the Church Modernization Readiness Guide'
+    }, () => {
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
     });
-    document.getElementById('form-container').style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
   }
 </script>
 </body>

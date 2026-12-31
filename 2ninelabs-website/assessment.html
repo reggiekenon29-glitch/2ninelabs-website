@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Modernization Assessment | 2-Nine Labs</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Take the free 2-Nine Labs Modernization Readiness Assessment. Get a personalized report covering operations, technology, grant readiness, and modernization opportunities.">
 <link rel="canonical" href="https://www.2ninelabs.com/assessment">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -199,13 +202,19 @@
     .success-screen { padding: 40px 24px; }
     .assessment-layout { padding-top: 88px; }
   }
+
+  /* ── LOGO ── */
+  .nav-logo { flex-shrink: 0; line-height: 0; }
+  .nav-logo img { display: block; width: 184px; height: auto; }
+  .footer-brand-name { line-height: 0; margin-bottom: 20px; }
+  .footer-brand-name img { display: block; width: 220px; height: auto; }
 </style>
 </head>
 <body>
 
 <nav id="main-nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">2-Nine Labs<span>LLC</span></a>
+    <a href="index.html" class="nav-logo" aria-label="2-Nine Labs home"><img src="logo-reverse.svg" alt="2-Nine Labs" width="184" height="51"></a>
     <a href="index.html" class="nav-back">
       <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
       Back to Home
@@ -243,6 +252,7 @@
     <div class="form-section active" id="section-1">
       <div class="form-card">
         <div class="form-card-title">About Your Organization</div>
+        <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;">
         <p class="form-card-sub">Help us understand your context so the assessment results are as relevant as possible.</p>
         <div class="form-grid-2">
           <div class="form-group">
@@ -428,7 +438,7 @@
           <svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
           Back
         </button>
-        <button class="btn btn-gold btn-next" onclick="submitAssessment()">
+        <button class="btn btn-gold btn-next" onclick="submitAssessment(this)">
           Get My Readiness Report
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
         </button>
@@ -515,6 +525,7 @@
   </div>
 </footer>
 
+<script src="forms.js"></script>
 <script>
   window.addEventListener('scroll', () => {
     document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 40);
@@ -526,7 +537,7 @@
   function goToSection(n) {
     if (n === 2) {
       const email = document.getElementById('email').value.trim();
-      if (!email || !email.includes('@')) {
+      if (!email || !document.getElementById('email').checkValidity()) {
         const el = document.getElementById('email');
         el.classList.add('error');
         el.focus();
@@ -549,29 +560,36 @@
     return el ? parseInt(el.value) : 0;
   }
 
-  function submitAssessment() {
+  function submitAssessment(button) {
+    const val = id => document.getElementById(id).value.trim();
     const scores = [1,2,3,4,5].map(i => getRadioVal('q' + i));
-    const total = scores.reduce((a,b) => a + b, 0);
-    const avg = total / 5;
-    const priorities = Array.from(document.querySelectorAll('.checkbox-group input:checked')).map(el => el.value);
+    const answered = scores.filter(Boolean);
+    const avg = answered.length ? (answered.reduce((a,b) => a + b, 0) / answered.length).toFixed(1) : '';
+    const priorities = Array.from(document.querySelectorAll('.checkbox-group input:checked'))
+      .map(el => document.querySelector('label[for="' + el.id + '"]').textContent.trim());
+    const show = s => s ? s + ' / 5' : 'Not answered';
 
-    const data = {
-      firstName: document.getElementById('first-name').value,
-      lastName: document.getElementById('last-name').value,
-      email: document.getElementById('email').value,
-      phone: document.getElementById('phone').value,
-      orgName: document.getElementById('org-name').value,
-      orgType: document.getElementById('org-type').value,
-      role: document.getElementById('role').value,
-      scores: { q1: scores[0], q2: scores[1], q3: scores[2], q4: scores[3], q5: scores[4] },
-      overallScore: avg.toFixed(1),
-      priorities,
-      additional: document.getElementById('additional').value,
-      source: 'assessment-page',
-      timestamp: new Date().toISOString()
-    };
-    console.log('Assessment submission:', data);
+    submitLead(button, {
+      _subject: 'New modernization assessment: ' + (val('org-name') || val('email')),
+      _honey: val('website'),
+      Name: (val('first-name') + ' ' + val('last-name')).trim() || 'Not given',
+      email: val('email'),
+      Phone: val('phone') || 'Not given',
+      Organization: val('org-name') || 'Not given',
+      'Organization type': val('org-type') || 'Not given',
+      Role: val('role') || 'Not given',
+      'Historical records': show(scores[0]),
+      'Operations': show(scores[1]),
+      'Grant readiness': show(scores[2]),
+      'Technology use': show(scores[3]),
+      'Succession planning': show(scores[4]),
+      'Average score': avg ? avg + ' / 5 (' + answered.length + ' of 5 answered)' : 'Not answered',
+      Priorities: priorities.join('; ') || 'None selected',
+      Comments: val('additional') || 'None'
+    }, () => showResults(scores));
+  }
 
+  function showResults(scores) {
     const labels = ['Knowledge', 'Operations', 'Grant Ready', 'Technology', 'Succession'];
     const preview = document.getElementById('score-preview');
     preview.innerHTML = scores.map((s, i) => `
