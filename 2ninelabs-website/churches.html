@@ -323,37 +323,19 @@
     .nav-links, .nav-cta { display: none; }
     .nav-hamburger { display: flex; }
   }
+  .footer-tagline, .footer-contact a, .footer-links a, .footer-bottom p { color: rgba(255,255,255,0.62) !important; }
+  @media (max-width: 480px) { .btn { white-space: normal; text-align: center; } .form-grid > *, .form-input, .form-select { min-width: 0; } .lead-form-card { padding-left: 22px; padding-right: 22px; } }
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="main-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo" aria-label="2-Nine Labs home"><img src="logo-reverse.svg" alt="2-Nine Labs" width="184" height="51"></a>
-    <ul class="nav-links">
-      <li><a href="index.html#who-we-serve">Who We Serve</a></li>
-      <li><a href="churches.html" class="active">Churches</a></li>
-      <li><a href="healthcare.html">Healthcare</a></li>
-      <li><a href="index.html#success">Success Stories</a></li>
-      <li><a href="about.html">About Us</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="assessment.html" class="btn btn-gold">Schedule Consultation</a>
-    </div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open navigation">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="nav-mobile" id="mobile-menu">
-    <a href="index.html#who-we-serve">Who We Serve</a>
-    <a href="churches.html">Churches</a>
-    <a href="healthcare.html">Healthcare</a>
-    <a href="index.html#success">Success Stories</a>
-    <a href="about.html">About Us</a>
-    <a href="assessment.html" class="btn btn-gold">Schedule Consultation</a>
-  </div>
-</nav>
+<nav id="main-nav"><div class="nav-inner">
+<a href="index.html" class="nav-logo" aria-label="2-Nine Labs home"><img src="logo-reverse.svg" alt="2-Nine Labs" width="184" height="51"></a>
+<ul class="nav-links"><li><a href="healthcare.html">Hospitals</a></li><li><a href="index.html#how-we-work">How We Work</a></li><li><a href="index.html#team">Our Team</a></li><li><a href="churches.html">Community</a></li><li><a href="index.html#small-business">Small Business</a></li></ul>
+<div class="nav-cta"><a href="https://calendly.com/reggiekenon29/" class="btn btn-gold">Schedule a Strategy Session</a></div>
+<button class="nav-hamburger" id="hamburger" aria-label="Open navigation"><span></span><span></span><span></span></button>
+</div><div class="nav-mobile" id="mobile-menu"><a href="healthcare.html">Hospitals</a><a href="index.html#how-we-work">How We Work</a><a href="index.html#team">Our Team</a><a href="churches.html">Community</a><a href="index.html#small-business">Small Business</a><a href="https://calendly.com/reggiekenon29/" class="btn btn-gold">Schedule a Strategy Session</a></div></nav>
 
 <!-- HERO -->
 <section id="hero">
@@ -365,7 +347,7 @@
       <div class="hero-breadcrumb">
         <a href="index.html">Home</a>
         <span class="hero-breadcrumb-sep">›</span>
-        <a href="index.html#who-we-serve">Who We Serve</a>
+        <a href="index.html#who-we-serve">Community</a>
         <span class="hero-breadcrumb-sep">›</span>
         <span>Churches</span>
       </div>
@@ -490,8 +472,8 @@
       </div>
       <div class="service-card">
         <div class="service-num">04</div>
-        <div class="service-title">AI Automation</div>
-        <p class="service-desc">Reducing administrative burden through practical AI workflow solutions — from communications and scheduling to membership management and reporting.</p>
+        <div class="service-title">Simpler Administration</div>
+        <p class="service-desc">Less manual work in communications, scheduling, membership records and reporting.</p>
       </div>
     </div>
   </div>
@@ -610,7 +592,7 @@
           <button class="btn btn-navy form-submit" id="submit-btn" onclick="handleSubmit(this)">
             Send Me the Free Guide
           </button>
-          <p class="form-note">We respect your privacy. No spam, ever. Unsubscribe anytime.</p>
+          <p class="form-note">No spam. Unsubscribe anytime. See our <a href="privacy.html" style="text-decoration:underline">Privacy Policy</a>.</p>
         </div>
         <div class="form-success" id="form-success">
           <div class="form-success-icon">
@@ -665,47 +647,13 @@
 </section>
 
 <!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-name"><img src="logo-reverse.svg" alt="2-Nine Labs, LLC" width="220" height="61"></div>
-        <p class="footer-tagline">Prepare for the Future Without Losing What Matters</p>
-        <div class="footer-contact">
-          <a href="mailto:info@2ninelabs.com">info@2ninelabs.com</a>
-          <a href="tel:2146567855">214-656-7855</a>
-          <a>Dallas, Texas</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Navigate</div>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="churches.html">Churches</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="index.html#success">Success Stories</a></li>
-          <li><a href="about.html">About Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Get Started</div>
-        <ul class="footer-links">
-          <li><a href="assessment.html">Free Assessment</a></li>
-          <li><a href="https://calendly.com/reggiekenon29/">Schedule a Call</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 2-Nine Labs, LLC. All rights reserved. · www.2ninelabs.com</p>
-      <div class="footer-bottom-links">
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </div>
-    </div>
-  </div>
-</footer>
+<footer><div class="container"><div class="footer-grid">
+<div><div class="footer-brand-name"><img src="logo-reverse.svg" alt="2-Nine Labs, LLC" width="220" height="61"></div>
+<p class="footer-tagline">Grant delivery support for rural hospitals and community organizations.</p>
+<div class="footer-contact"><a href="mailto:info@2ninelabs.com">info@2ninelabs.com</a><a href="tel:+18442426463">(844) 242-6463<br><span style="font-size:12.5px">1-844-AI-2-NINE</span></a><a>Dallas, Texas</a></div></div>
+<div><div class="footer-col-title">Navigate</div><ul class="footer-links"><li><a href="healthcare.html">Hospitals</a></li><li><a href="index.html#how-we-work">How We Work</a></li><li><a href="index.html#team">Our Team</a></li><li><a href="churches.html">Community</a></li><li><a href="index.html#small-business">Small Business</a></li></ul></div>
+<div><div class="footer-col-title">Get Started</div><ul class="footer-links"><li><a href="https://calendly.com/reggiekenon29/">Schedule a Strategy Session</a></li><li><a href="about.html">About Us</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+</div><div class="footer-bottom"><p>© 2027 2-Nine Labs, LLC. All rights reserved. · www.2ninelabs.com</p></div></div></footer>
 
 <script src="forms.js"></script>
 <script>
