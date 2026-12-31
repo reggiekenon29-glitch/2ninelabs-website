@@ -613,26 +613,17 @@
   }
   .founder-inner {
     display: grid;
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 460px 1fr;
     gap: 80px;
     align-items: start;
   }
   .founder-photo {
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 2px solid rgba(201,168,76,0.25);
-    aspect-ratio: 4/5;
-    background: var(--navy-mid);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #071E3D;
+    box-shadow: 0 0 0 1px rgba(201,168,76,0.25);
   }
-  .founder-photo-placeholder {
-    text-align: center;
-    color: rgba(255,255,255,0.2);
-  }
-  .founder-photo-placeholder svg { width: 80px; height: 80px; stroke: currentColor; fill: none; stroke-width: 0.8; margin: 0 auto 12px; }
-  .founder-photo-placeholder p { font-size: 12px; }
+  .founder-photo img { display: block; width: 100%; height: auto; }
   .founder-name {
     font-family: var(--font-display);
     font-size: 36px;
@@ -761,7 +752,7 @@
   @media (max-width: 900px) {
     .assessment-inner { grid-template-columns: 1fr; gap: 40px; }
     .founder-inner { grid-template-columns: 1fr; gap: 36px; }
-    .founder-photo { max-width: 280px; aspect-ratio: 1/1; }
+    .founder-photo { max-width: 480px; }
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
     .process-steps { grid-template-columns: 1fr; gap: 32px; }
     .process-steps::before { display: none; }
@@ -783,7 +774,7 @@
   .nav-logo img { display: block; width: 184px; height: auto; }
   .footer-brand-name { line-height: 0; margin-bottom: 20px; }
   .footer-brand-name img { display: block; width: 220px; height: auto; }
-  @media (max-width: 900px) {
+  @media (max-width: 1080px) {
     .nav-links, .nav-cta { display: none; }
     .nav-hamburger { display: flex; }
   }
@@ -1034,10 +1025,7 @@
   <div class="container">
     <div class="founder-inner">
       <div class="founder-photo">
-        <div class="founder-photo-placeholder">
-          <svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4"/><path d="M10 55l18-18 12 12 10-10 20 20"/></svg>
-          <p>2-Nine Labs<br>Dallas, Texas</p>
-        </div>
+        <img src="logo-reverse.svg" alt="2-Nine Labs" width="460" height="127">
       </div>
       <div>
         <div class="section-label">About Us</div>
